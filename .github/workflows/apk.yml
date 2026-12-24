@@ -13,7 +13,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: bash ./gradlew assembleDebug
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.5.0'
+          cache-disabled: true
+      - run: gradle assembleDebug
       - uses: actions/upload-artifact@v7
         with:
           name: Convidados-apk
