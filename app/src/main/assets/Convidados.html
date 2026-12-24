@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Aniversário - Lista de Convidados</title>
+
+    <style>
+        /* ============================
+               RESET & CONFIGURAÇÕES GLOBAIS
+            ============================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --cor-fundo: #f5f0eb;
+            --cor-cartao: #ffffff;
+            --cor-texto: #3d3535;
+            --cor-texto-suave: #6b5e5e;
+            --cor-borda: #e8ddd5;
+            --cor-sombra: rgba(80, 50, 30, 0.08);
+            --cor-destaque: #d4845a;
+            --cor-destaque-hover: #c0734a;
+            --cor-adicionar: #5a9e6f;
+            --cor-adicionar-hover: #4a8b5e;
+            --cor-concluir: #5b7eb5;
+            --cor-concluir-hover: #4a6d9e;
+            --cor-corrigir: #d4845a;
+            --cor-corrigir-hover: #c0734a;
+            --cor-editar: #e8b84b;
+            --cor-editar-hover: #d4a433;
+            --cor-remover: #c75b5b;
+            --cor-remover-hover: #b34848;
+            --cor-input-borda: #d5ccc4;
+            --cor-input-foco: #c4a88c;
+            --cor-tag-adultos: #8b6f5e;
+            --cor-tag-criancas: #7a9b8a;
+            --raio-borda: 18px;
+            --raio-botao: 10px;
+            --fonte-principal: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            --transicao: 0.2s ease;
+        }
+
+        body {
+            font-family: var(--fonte-principal);
+            background: linear-gradient(160deg, #f9f4ef 0%, #f0e8dd 30%, #f5f0eb 60%, #faf6f2 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--cor-texto);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================
+               CARTÃO PRINCIPAL
+            ============================ */
+        .cartao {
+            background: var(--cor-cartao);
+            border-radius: var(--raio-borda);
+            box-shadow:
+                0 2px 4px var(--cor-sombra),
+                0 8px 24px rgba(80, 50, 30, 0.06),
+                0 20px 48px rgba(80, 50, 30, 0.04);
+            width: 100%;
+            max-width: 620px;
+            padding: 36px 32px 32px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .cartao:hover {
+            box-shadow:
+                0 2px 6px var(--cor-sombra),
+                0 10px 30px rgba(80, 50, 30, 0.08),
+                0 24px 56px rgba(80, 50, 30, 0.05);
+        }
+
+        /* ============================
+               CABEÇALHO
+            ============================ */
+        .cabecalho {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .cabecalho__titulo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #4a3830;
+            letter-spacing: -0.01em;
+            margin-bottom: 4px;
+        }
+
+        .cabecalho__emoji {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 6px;
+            animation: balanco 2s ease-in-out infinite;
+        }
+
+        @keyframes balanco {
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(8deg);
+            }
+            50% {
+                transform: rotate(-5deg);
+            }
+            75% {
+                transform: rotate(4deg);
+            }
+        }
+
+        .cabecalho__subtitulo {
+            font-size: 0.95rem;
+            color: var(--cor-texto-suave);
+            font-weight: 500;
+            background: #fdf8f4;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid var(--cor-borda);
+            transition: all var(--transicao);
+        }
+
+        /* ============================
+               CONTADORES
+            ============================ */
+        .contadores {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .contador {
+            background: #fdfaf7;
+            border: 1px solid var(--cor-borda);
+            border-radius: 24px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--cor-texto);
+            white-space: nowrap;
+            transition: all var(--transicao);
+        }
+
+        .contador--adultos {
+            border-left: 3px solid var(--cor-tag-adultos);
+        }
+
+        .contador--criancas {
+            border-left: 3px solid var(--cor-tag-criancas);
+        }
+
+        .contador--total {
+            border-left: 3px solid var(--cor-destaque);
+            background: #fffaf7;
+        }
+
+        .contador__numero {
+            font-weight: 700;
+            color: #4a3830;
+        }
+
+        /* ============================
+               ÁREA DE ENTRADA
+            ============================ */
+        .entrada {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .entrada__campo {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            border: 2px solid var(--cor-input-borda);
+            border-radius: var(--raio-botao);
+            font-size: 1rem;
+            font-family: var(--fonte-principal);
+            color: var(--cor-texto);
+            background: #fefdfc;
+            transition: all var(--transicao);
+            outline: none;
+        }
+
+        .entrada__campo:focus {
+            border-color: var(--cor-input-foco);
+            box-shadow: 0 0 0 3px rgba(196, 168, 140, 0.15);
+            background: #fff;
+        }
+
+        .entrada__campo::placeholder {
+            color: #bfb5aa;
+        }
+
+        /* ============================
+               BOTÕES PRINCIPAIS
+            ============================ */
+        .botoes-principais {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .btn {
+            padding: 11px 22px;
+            border: none;
+            border-radius: var(--raio-botao);
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: var(--fonte-principal);
+            cursor: pointer;
+            transition: all var(--transicao);
+            letter-spacing: 0.01em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn--adicionar {
+            background: var(--cor-adicionar);
+            color: #fff;
+            flex: 1;
+            min-width: 130px;
+            justify-content: center;
+        }
+        .btn--adicionar:hover {
+            background: var(--cor-adicionar-hover);
+            box-shadow: 0 4px 12px rgba(90, 158, 111, 0.3);
+        }
+
+        .btn--concluir {
+            background: var(--cor-concluir);
+            color: #fff;
+            flex: 1;
+            min-width: 130px;
+            justify-content: center;
+        }
+        .btn--concluir:hover {
+            background: var(--cor-concluir-hover);
+            box-shadow: 0 4px 12px rgba(91, 126, 181, 0.3);
+        }
+
+        .btn--corrigir {
+            background: var(--cor-corrigir);
+            color: #fff;
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 26px;
+        }
+        .btn--corrigir:hover {
+            background: var(--cor-corrigir-hover);
+            box-shadow: 0 4px 12px rgba(212, 132, 90, 0.3);
+        }
+
+        /* ============================
+               LISTAS DE CONVIDADOS
+            ============================ */
+        .listas-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .lista {
+            background: #fefdfc;
+            border: 1px solid var(--cor-borda);
+            border-radius: 14px;
+            padding: 16px 18px;
+            transition: all var(--transicao);
+        }
+
+        .lista__cabecalho {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f5f0eb;
+        }
+
+        .lista__icone {
+            font-size: 1.3rem;
+        }
+
+        .lista__titulo {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #4a3830;
+        }
+
+        .lista__contagem {
+            font-size: 0.85rem;
+            color: var(--cor-texto-suave);
+            font-weight: 500;
+            margin-left: auto;
+            background: #f5f0eb;
+            padding: 2px 10px;
+            border-radius: 12px;
+        }
+
+        .lista__itens {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .lista__item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: #fdfaf7;
+            border: 1px solid transparent;
+            transition: all var(--transicao);
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+        }
+
+        .lista__item:hover {
+            background: #faf6f1;
+            border-color: #e8ddd5;
+        }
+
+        .lista__numero {
+            font-weight: 700;
+            color: #b5a395;
+            min-width: 24px;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .lista__nome {
+            flex: 1;
+            min-width: 120px;
+            color: var(--cor-texto);
+            word-break: break-word;
+        }
+
+        .lista__acoes {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn--mini {
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: var(--fonte-principal);
+            transition: all var(--transicao);
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn--mini:active {
+            transform: scale(0.95);
+        }
+
+        .btn--editar {
+            background: #fdf3d6;
+            color: #8a6d20;
+        }
+        .btn--editar:hover {
+            background: var(--cor-editar);
+            color: #5c4410;
+            box-shadow: 0 2px 8px rgba(232, 184, 75, 0.3);
+        }
+
+        .btn--remover {
+            background: #fde8e8;
+            color: #a04040;
+        }
+        .btn--remover:hover {
+            background: var(--cor-remover);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(199, 91, 91, 0.3);
+        }
+
+        /* ============================
+               LISTA VAZIA
+            ============================ */
+        .lista__vazia {
+            text-align: center;
+            color: #c5b9ad;
+            font-style: italic;
+            padding: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        /* ============================
+               UTILITÁRIOS
+            ============================ */
+        .oculto {
+            display: none !important;
+        }
+
+        /* ============================
+               RESPONSIVIDADE
+            ============================ */
+        @media (max-width: 540px) {
+            .cartao {
+                padding: 22px 14px 20px;
+                border-radius: 14px;
+            }
+            .cabecalho__titulo {
+                font-size: 1.4rem;
+            }
+            .cabecalho__emoji {
+                font-size: 1.7rem;
+            }
+            .entrada {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .entrada__campo {
+                min-width: auto;
+                width: 100%;
+            }
+            .botoes-principais {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .btn--adicionar,
+            .btn--concluir {
+                width: 100%;
+                flex: none;
+            }
+            .contadores {
+                gap: 6px;
+            }
+            .contador {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+            .lista__item {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+                gap: 6px;
+            }
+            .lista__acoes {
+                gap: 4px;
+            }
+            .btn--mini {
+                padding: 4px 10px;
+                font-size: 0.75rem;
+            }
+            .lista {
+                padding: 12px 10px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .cartao {
+                padding: 16px 8px 14px;
+                border-radius: 10px;
+            }
+            .cabecalho__titulo {
+                font-size: 1.2rem;
+            }
+            .lista__item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                padding: 10px;
+            }
+            .lista__acoes {
+                align-self: flex-end;
+            }
+            .lista__numero {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================
+    CARTÃO PRINCIPAL
+    ============================ -->
+    <main class="cartao" id="cartaoPrincipal">
+
+        <!-- CABEÇALHO -->
+        <header class="cabecalho">
+            <span class="cabecalho__emoji" aria-hidden="true">🎂</span>
+            <h1 class="cabecalho__titulo">Bem-Vindos ao Meu Aniversário</h1>
+            <p class="cabecalho__subtitulo" id="indicadorEtapa">📋 Etapa 1 de 2: Cadastrando ADULTOS</p>
+        </header>
+
+        <!-- CONTADORES -->
+        <div class="contadores" id="contadores">
+            <span class="contador contador--adultos">
+                👨‍👩‍👧 Adultos: <span class="contador__numero" id="contadorAdultos">0</span>
+            </span>
+            <span class="contador contador--criancas">
+                👶 Crianças: <span class="contador__numero" id="contadorCriancas">0</span>
+            </span>
+            <span class="contador contador--total">
+                👥 Total: <span class="contador__numero" id="contadorTotal">0</span>
+            </span>
+        </div>
+
+        <!-- ÁREA DE ENTRADA -->
+        <div class="entrada" id="areaEntrada">
+            <input
+            type="text"
+            class="entrada__campo"
+            id="campoNome"
+            placeholder="Nome completo do adulto..."
+            autocomplete="off"
+            aria-label="Nome do convidado"
+            >
+        </div>
+
+        <!-- BOTÕES PRINCIPAIS -->
+        <div class="botoes-principais" id="botoesPrincipais">
+            <button class="btn btn--adicionar" id="btnAdicionar" type="button">
+                ➕ ADICIONAR
+            </button>
+            <button class="btn btn--concluir" id="btnConcluir" type="button">
+                ✅ CONCLUIR
+            </button>
+        </div>
+
+        <!-- BOTÃO CORRIGIR (inicia oculto) -->
+        <button class="btn btn--corrigir oculto" id="btnCorrigir" type="button">
+            ✏️ CORRIGIR
+        </button>
+
+        <!-- LISTAS DE CONVIDADOS -->
+        <div class="listas-container" id="listasContainer">
+            <!-- Lista de Adultos -->
+            <section class="lista" id="listaAdultosContainer" aria-labelledby="tituloAdultos">
+                <div class="lista__cabecalho">
+                    <span class="lista__icone" aria-hidden="true">👨‍👩‍👧</span>
+                    <h2 class="lista__titulo" id="tituloAdultos">Adultos</h2>
+                    <span class="lista__contagem" id="contagemAdultos">0 convidado(s)</span>
+                </div>
+                <ul class="lista__itens" id="listaAdultos">
+                    <!-- Itens renderizados via JavaScript -->
+                </ul>
+                <p class="lista__vazia" id="vaziaAdultos">Nenhum convidado cadastrado.</p>
+            </section>
+
+            <!-- Lista de Crianças -->
+            <section class="lista" id="listaCriancasContainer" aria-labelledby="tituloCriancas">
+                <div class="lista__cabecalho">
+                    <span class="lista__icone" aria-hidden="true">👶</span>
+                    <h2 class="lista__titulo" id="tituloCriancas">Crianças</h2>
+                    <span class="lista__contagem" id="contagemCriancas">0 convidado(s)</span>
+                </div>
+                <ul class="lista__itens" id="listaCriancas">
+                    <!-- Itens renderizados via JavaScript -->
+                </ul>
+                <p class="lista__vazia" id="vaziaCriancas">Nenhum convidado cadastrado.</p>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            // ============================
+            // ESTADO DA APLICAÇÃO
+            // ============================
+
+            /** @type {string[]} Lista de nomes dos convidados adultos */
+            let adultos = [];
+
+            /** @type {string[]} Lista de nomes dos convidados crianças */
+            let criancas = [];
+
+            /**
+             * Etapa atual do cadastro.
+             * Pode ser "adultos" (etapa 1) ou "criancas" (etapa 2).
+             * @type {"adultos" | "criancas"}
+             */
+            let etapa = "adultos";
+
+            /**
+             * Indica se o cadastro foi finalizado (após o segundo clique em CONCLUIR).
+             * @type {boolean}
+             */
+            let finalizado = false;
+
+            /**
+             * Indica se o modo de correção está ativo.
+             * Só é relevante quando finalizado === true.
+             * @type {boolean}
+             */
+            let modoCorrecao = false;
+
+            // ============================
+            // CHAVES DO LOCALSTORAGE
+            // ============================
+            const LS_ADULTOS = 'aniversario_adultos';
+            const LS_CRIANCAS = 'aniversario_criancas';
+            const LS_ETAPA = 'aniversario_etapa';
+            const LS_FINALIZADO = 'aniversario_finalizado';
+
+            // ============================
+            // REFERÊNCIAS DO DOM (cache)
+            // ============================
+            const indicadorEtapa = document.getElementById('indicadorEtapa');
+            const campoNome = document.getElementById('campoNome');
+            const areaEntrada = document.getElementById('areaEntrada');
+            const botoesPrincipais = document.getElementById('botoesPrincipais');
+            const btnAdicionar = document.getElementById('btnAdicionar');
+            const btnConcluir = document.getElementById('btnConcluir');
+            const btnCorrigir = document.getElementById('btnCorrigir');
+            const listaAdultosEl = document.getElementById('listaAdultos');
+            const listaCriancasEl = document.getElementById('listaCriancas');
+            const vaziaAdultos = document.getElementById('vaziaAdultos');
+            const vaziaCriancas = document.getElementById('vaziaCriancas');
+            const contadorAdultos = document.getElementById('contadorAdultos');
+            const contadorCriancas = document.getElementById('contadorCriancas');
+            const contadorTotal = document.getElementById('contadorTotal');
+            const contagemAdultos = document.getElementById('contagemAdultos');
+            const contagemCriancas = document.getElementById('contagemCriancas');
+            const listaAdultosContainer = document.getElementById('listaAdultosContainer');
+            const listaCriancasContainer = document.getElementById('listaCriancasContainer');
+
+            // ============================
+            // FUNÇÕES DE PERSISTÊNCIA
+            // ============================
+
+            /** Salva todos os dados no localStorage */
+            function salvarDados() {
+                try {
+                    localStorage.setItem(LS_ADULTOS, JSON.stringify(adultos));
+                    localStorage.setItem(LS_CRIANCAS, JSON.stringify(criancas));
+                    localStorage.setItem(LS_ETAPA, etapa);
+                    localStorage.setItem(LS_FINALIZADO, JSON.stringify(finalizado));
+                } catch (erro) {
+                    console.warn('Não foi possível salvar no localStorage:', erro.message);
+                }
+            }
+
+            /** Carrega os dados do localStorage, se existirem */
+            function carregarDados() {
+                try {
+                    const dadosAdultos = localStorage.getItem(LS_ADULTOS);
+                    const dadosCriancas = localStorage.getItem(LS_CRIANCAS);
+                    const dadosEtapa = localStorage.getItem(LS_ETAPA);
+                    const dadosFinalizado = localStorage.getItem(LS_FINALIZADO);
+
+                    if (dadosAdultos !== null) {
+                        const parsed = JSON.parse(dadosAdultos);
+                        if (Array.isArray(parsed)) {
+                            adultos = parsed;
+                        }
+                    }
+
+                    if (dadosCriancas !== null) {
+                        const parsed = JSON.parse(dadosCriancas);
+                        if (Array.isArray(parsed)) {
+                            criancas = parsed;
+                        }
+                    }
+
+                    if (dadosEtapa === 'adultos' || dadosEtapa === 'criancas') {
+                        etapa = dadosEtapa;
+                    }
+
+                    if (dadosFinalizado !== null) {
+                        finalizado = JSON.parse(dadosFinalizado) === true;
+                    }
+
+                    // Garantir que as listas estejam ordenadas ao carregar
+                    ordenarLista(adultos);
+                    ordenarLista(criancas);
+
+                    // modoCorrecao sempre inicia como false ao carregar
+                    modoCorrecao = false;
+                } catch (erro) {
+                    console.warn('Não foi possível carregar do localStorage:', erro.message);
+                    // Mantém os valores padrão em caso de erro
+                }
+            }
+
+            // ============================
+            // FUNÇÕES AUXILIARES
+            // ============================
+
+            /**
+             * Ordena uma lista em ordem alfabética usando localeCompare pt-BR.
+             * @param {string[]} lista - Array de nomes a ser ordenado.
+             */
+            function ordenarLista(lista) {
+                lista.sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
+            }
+
+            /**
+             * Normaliza um nome: remove espaços extras no início e fim,
+             * e reduz espaços múltiplos internos a um único espaço.
+             * @param {string} nome - Nome bruto.
+             * @returns {string} Nome normalizado.
+             */
+            function normalizarNome(nome) {
+                return nome.trim().replace(/\s+/g, ' ');
+            }
+
+            /**
+             * Verifica se um nome já existe em uma lista (case-insensitive).
+             * @param {string[]} lista - Lista de nomes.
+             * @param {string} nome - Nome a verificar.
+             * @param {number} [indiceIgnorar=-1] - Índice a ser ignorado na verificação
+             *        (útil para edição, quando o item sendo editado não deve contar como duplicata).
+             * @returns {boolean} True se o nome já existir na lista.
+             */
+            function nomeExisteNaLista(lista, nome, indiceIgnorar = -1) {
+                const nomeNormalizado = normalizarNome(nome).toLowerCase();
+                return lista.some((item, index) => {
+                    if (index === indiceIgnorar) return false;
+                    return normalizarNome(item).toLowerCase() === nomeNormalizado;
+                });
+            }
+
+            /**
+             * Retorna a lista atualmente em edição com base na etapa.
+             * @returns {string[]} Array da lista ativa.
+             */
+            function obterListaAtiva() {
+                return etapa === 'adultos' ? adultos : criancas;
+            }
+
+            /**
+             * Retorna o nome da etapa atual para exibição.
+             * @returns {string} "ADULTOS" ou "CRIANÇAS".
+             */
+            function obterNomeEtapa() {
+                return etapa === 'adultos' ? 'ADULTOS' : 'CRIANÇAS';
+            }
+
+            // ============================
+            // FUNÇÕES DE MANIPULAÇÃO DE CONVIDADOS
+            // ============================
+
+            /**
+             * Adiciona um novo convidado à lista ativa.
+             * @param {string} nomeBruto - Nome informado pelo usuário.
+             * @returns {boolean} True se foi adicionado com sucesso, false caso contrário.
+             */
+            function adicionarConvidado(nomeBruto) {
+                const nome = normalizarNome(nomeBruto);
+                const listaAtiva = obterListaAtiva();
+
+                // Validação: nome vazio ou apenas espaços
+                if (nome === '') {
+                    alert('Por favor, informe um nome válido.');
+                    return false;
+                }
+
+                // Validação: nome duplicado na lista ativa
+                if (nomeExisteNaLista(listaAtiva, nome)) {
+                    alert('Este nome já está na lista de ' + obterNomeEtapa().toLowerCase() + '.');
+                    return false;
+                }
+
+                // Adiciona e ordena
+                listaAtiva.push(nome);
+                ordenarLista(listaAtiva);
+                salvarDados();
+                return true;
+            }
+
+            /**
+             * Edita o nome de um convidado em uma lista específica.
+             * @param {string[]} lista - Lista onde o convidado se encontra.
+             * @param {number} indice - Índice do convidado na lista.
+             * @param {string} novoNomeBruto - Novo nome informado.
+             * @returns {boolean} True se a edição foi bem-sucedida.
+             */
+            function editarConvidado(lista, indice, novoNomeBruto) {
+                const novoNome = normalizarNome(novoNomeBruto);
+
+                // Validação: nome vazio
+                if (novoNome === '') {
+                    alert('O nome não pode ficar vazio.');
+                    return false;
+                }
+
+                // Validação: duplicidade (ignorando o próprio índice)
+                if (nomeExisteNaLista(lista, novoNome, indice)) {
+                    alert('Já existe outro convidado com este nome nesta lista.');
+                    return false;
+                }
+
+                // Atualiza o nome
+                lista[indice] = novoNome;
+                ordenarLista(lista);
+                salvarDados();
+                return true;
+            }
+
+            /**
+             * Remove um convidado de uma lista específica.
+             * @param {string[]} lista - Lista de onde remover.
+             * @param {number} indice - Índice do convidado a ser removido.
+             */
+            function removerConvidado(lista, indice) {
+                const nomeRemovido = lista[indice];
+                const confirmacao = confirm(
+                    'Tem certeza que deseja remover "' + nomeRemovido + '" da lista?'
+                );
+                if (confirmacao) {
+                    lista.splice(indice, 1);
+                    salvarDados();
+                    atualizarTela();
+                }
+            }
+
+            // ============================
+            // FUNÇÕES DE NAVEGAÇÃO (CONCLUIR / CORRIGIR)
+            // ============================
+
+            /** Executa a ação do botão CONCLUIR */
+            function acaoConcluir() {
+                if (modoCorrecao) {
+                    // No modo de correção, CONCLUIR apenas re-finaliza
+                    modoCorrecao = false;
+                    salvarDados();
+                    atualizarTela();
+                    return;
+                }
+
+                if (etapa === 'adultos') {
+                    // Primeiro clique: muda para etapa de crianças
+                    etapa = 'criancas';
+                    salvarDados();
+                    atualizarTela();
+                    // Focar novamente no campo após a transição
+                    campoNome.focus();
+                } else if (etapa === 'criancas') {
+                    // Segundo clique: finaliza o cadastro
+                    finalizado = true;
+                    modoCorrecao = false;
+                    salvarDados();
+                    atualizarTela();
+                }
+            }
+
+            /** Executa a ação do botão CORRIGIR */
+            function acaoCorrigir() {
+                modoCorrecao = true;
+                // Não altera 'finalizado' nem 'etapa'
+                atualizarTela();
+                campoNome.focus();
+            }
+
+            // ============================
+            // FUNÇÃO DE RENDERIZAÇÃO PRINCIPAL
+            // ============================
+
+            /**
+             * Renderiza uma lista de convidados no DOM.
+             * @param {HTMLElement} containerEl - Elemento <ul> onde os itens serão renderizados.
+             * @param {HTMLElement} vaziaEl - Elemento <p> exibido quando a lista está vazia.
+             * @param {string[]} lista - Array de nomes.
+             * @param {boolean} exibirAcoes - Se true, exibe botões Editar e Remover em cada item.
+             * @param {string} nomeLista - Nome da lista ("adultos" ou "criancas") para identificar callbacks.
+             */
+            function renderizarLista(containerEl, vaziaEl, lista, exibirAcoes, nomeLista) {
+                // Limpa o container
+                containerEl.innerHTML = '';
+
+                if (lista.length === 0) {
+                    vaziaEl.classList.remove('oculto');
+                    containerEl.classList.add('oculto');
+                    return;
+                }
+
+                vaziaEl.classList.add('oculto');
+                containerEl.classList.remove('oculto');
+
+                lista.forEach((nome, indice) => {
+                    const li = document.createElement('li');
+                    li.className = 'lista__item';
+
+                    // Número do item
+                    const spanNumero = document.createElement('span');
+                    spanNumero.className = 'lista__numero';
+                    spanNumero.textContent = (indice + 1) + '.';
+                    li.appendChild(spanNumero);
+
+                    // Nome do convidado
+                    const spanNome = document.createElement('span');
+                    spanNome.className = 'lista__nome';
+                    spanNome.textContent = nome;
+                    li.appendChild(spanNome);
+
+                    // Botões de ação (apenas no modo correção)
+                    if (exibirAcoes) {
+                        const divAcoes = document.createElement('div');
+                        divAcoes.className = 'lista__acoes';
+
+                        // Botão Editar
+                        const btnEditar = document.createElement('button');
+                        btnEditar.className = 'btn--mini btn--editar';
+                        btnEditar.textContent = '✏️ Editar';
+                        btnEditar.type = 'button';
+                        btnEditar.setAttribute('aria-label', 'Editar ' + nome);
+                        btnEditar.addEventListener('click', function() {
+                            const nomeAtual = lista[indice];
+                            const novoNome = window.prompt('Editar nome:', nomeAtual);
+
+                            // Se o usuário cancelou (null) ou não alterou
+                            if (novoNome === null) return;
+
+                            const sucesso = editarConvidado(lista, indice, novoNome);
+                            if (sucesso) {
+                                atualizarTela();
+                            }
+                        });
+                        divAcoes.appendChild(btnEditar);
+
+                        // Botão Remover
+                        const btnRemover = document.createElement('button');
+                        btnRemover.className = 'btn--mini btn--remover';
+                        btnRemover.textContent = '🗑️ Remover';
+                        btnRemover.type = 'button';
+                        btnRemover.setAttribute('aria-label', 'Remover ' + nome);
+                        btnRemover.addEventListener('click', function() {
+                            removerConvidado(lista, indice);
+                        });
+                        divAcoes.appendChild(btnRemover);
+
+                        li.appendChild(divAcoes);
+                    }
+
+                    containerEl.appendChild(li);
+                });
+            }
+
+            /**
+             * Atualiza toda a interface com base no estado atual.
+             * Esta é a função central que sincroniza o DOM com o estado.
+             */
+            function atualizarTela() {
+                // -- Determinar o que está visível --
+                const exibirEntrada = !finalizado || modoCorrecao;
+                // O botão CORRIGIR só aparece quando finalizado E NÃO está em modo correção
+                const exibirCorrigir = finalizado && !modoCorrecao;
+                // Os botões principais (ADICIONAR e CONCLUIR) aparecem quando a entrada está visível
+                const exibirBotoesPrincipais = exibirEntrada;
+                // Ações (Editar/Remover) só no modo correção
+                const exibirAcoes = modoCorrecao;
+
+                // -- Atualizar visibilidade dos elementos --
+                if (exibirEntrada) {
+                    areaEntrada.classList.remove('oculto');
+                } else {
+                    areaEntrada.classList.add('oculto');
+                }
+
+                if (exibirBotoesPrincipais) {
+                    botoesPrincipais.classList.remove('oculto');
+                } else {
+                    botoesPrincipais.classList.add('oculto');
+                }
+
+                if (exibirCorrigir) {
+                    btnCorrigir.classList.remove('oculto');
+                } else {
+                    btnCorrigir.classList.add('oculto');
+                }
+
+                // -- Atualizar indicador de etapa --
+                if (modoCorrecao) {
+                    indicadorEtapa.textContent = '✏️ Modo de Correção — Adicionando em: ' + obterNomeEtapa();
+                    indicadorEtapa.style.color = '#8b5e3c';
+                } else if (finalizado) {
+                    indicadorEtapa.textContent = '✅ Cadastro Finalizado!';
+                    indicadorEtapa.style.color = '#4a7a5e';
+                } else if (etapa === 'adultos') {
+                    indicadorEtapa.textContent = '📋 Etapa 1 de 2: Cadastrando ADULTOS';
+                    indicadorEtapa.style.color = '';
+                } else {
+                    indicadorEtapa.textContent = '📋 Etapa 2 de 2: Cadastrando CRIANÇAS';
+                    indicadorEtapa.style.color = '';
+                }
+
+                // -- Atualizar placeholder do campo --
+                if (etapa === 'adultos') {
+                    campoNome.placeholder = 'Nome completo do adulto...';
+                    campoNome.setAttribute('aria-label', 'Nome do adulto');
+                } else {
+                    campoNome.placeholder = 'Nome completo da criança...';
+                    campoNome.setAttribute('aria-label', 'Nome da criança');
+                }
+
+                // -- Atualizar contadores numéricos --
+                contadorAdultos.textContent = adultos.length;
+                contadorCriancas.textContent = criancas.length;
+                contadorTotal.textContent = adultos.length + criancas.length;
+                contagemAdultos.textContent = adultos.length + ' convidado(s)';
+                contagemCriancas.textContent = criancas.length + ' convidado(s)';
+
+                // -- Renderizar listas --
+                renderizarLista(listaAdultosEl, vaziaAdultos, adultos, exibirAcoes, 'adultos');
+                renderizarLista(listaCriancasEl, vaziaCriancas, criancas, exibirAcoes, 'criancas');
+
+                // -- Garantir que o campo esteja limpo após operações --
+                // (Não limpamos aqui para preservar digitação em andamento;
+                // a limpeza ocorre apenas após adicionar com sucesso.)
+            }
+
+            // ============================
+            // INICIALIZAÇÃO E EVENT LISTENERS
+            // ============================
+
+            /** Inicializa a aplicação */
+            function inicializar() {
+                // Carrega dados salvos (se existirem)
+                carregarDados();
+
+                // Renderiza a interface com o estado carregado
+                atualizarTela();
+
+                // Foca no campo de entrada se estiver visível
+                if (!finalizado || modoCorrecao) {
+                    campoNome.focus();
+                }
+
+                // -- Event Listeners --
+
+                // Botão ADICIONAR
+                btnAdicionar.addEventListener('click', function() {
+                    const nomeBruto = campoNome.value;
+                    const sucesso = adicionarConvidado(nomeBruto);
+                    if (sucesso) {
+                        campoNome.value = '';
+                        atualizarTela();
+                        campoNome.focus();
+                    }
+                });
+
+                // Tecla Enter no campo de texto (atalho para ADICIONAR)
+                campoNome.addEventListener('keydown', function(evento) {
+                    if (evento.key === 'Enter') {
+                        evento.preventDefault();
+                        // Só processa se o botão ADICIONAR estiver visível
+                        if (!botoesPrincipais.classList.contains('oculto')) {
+                            btnAdicionar.click();
+                        }
+                    }
+                });
+
+                // Botão CONCLUIR
+                btnConcluir.addEventListener('click', function() {
+                    acaoConcluir();
+                });
+
+                // Botão CORRIGIR
+                btnCorrigir.addEventListener('click', function() {
+                    acaoCorrigir();
+                });
+            }
+
+            // -- Iniciar a aplicação quando o DOM estiver pronto --
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', inicializar);
+            } else {
+                // DOM já está pronto
+                inicializar();
+            }
+        })();
+    </script>
+</body>
+</html>
